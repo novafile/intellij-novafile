@@ -51,6 +51,10 @@ jobs:
           cache-provider: basic
           # Only main writes the cache, so a pull request can't plant something the next main build picks up.
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+      - name: Fetch the WASI language server
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/fetch-server.sh
       - name: Test (headless IntelliJ IDEA)
         run: ./gradlew test
       - name: Plugin Verifier (IntelliJ IDEA, RustRover)

@@ -13,7 +13,7 @@ plugins {
 group = "dev.novafile"
 // publishLocalRepo builds <version>.<yyyyMMdd>.<HHmmss>, so every local build counts as an update for the IDE.
 val publishingLocally = gradle.startParameter.taskNames.any { it.substringAfterLast(':') == "publishLocalRepo" }
-version = providers.gradleProperty("pluginVersion").getOrElse("0.2.1").let { base ->
+version = providers.gradleProperty("pluginVersion").getOrElse("0.3.0").let { base ->
     if (publishingLocally) base + "." + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd.HHmmss")) else base
 }
 
@@ -34,6 +34,11 @@ dependencies {
         pluginVerifier()
         testFramework(TestFrameworkType.Platform)
     }
+    // Runs the bundled nvf-lsp.wasm in-process when no native server is installed.
+    implementation(platform("com.dylibso.chicory:bom:1.7.5"))
+    implementation("com.dylibso.chicory:runtime")
+    implementation("com.dylibso.chicory:wasi")
+    implementation("com.dylibso.chicory:compiler")
     testImplementation("junit:junit:4.13.2")
 }
 
@@ -83,7 +88,14 @@ tasks {
     // next to the plugin jars rather than inside one.
     withType<PrepareSandboxTask> {
         from(layout.projectDirectory.dir("bundle")) { into(pluginName.map { "$it/bundle" }) }
+        // The WASI build of nvf-lsp, fetched and verified by scripts/fetch-server.sh (task server:wasm).
+        val wasm = layout.projectDirectory.file("server/nvf-lsp.wasm")
+        from(wasm) { into(pluginName.map { "$it/server" }) }
+        doFirst { check(wasm.asFile.isFile) { "server/nvf-lsp.wasm is missing; run: task server:wasm" } }
     }
+
+    // Tests use the bundled server even where a native one is installed, as on CI.
+    test { systemProperty("novafile.lsp.wasm", "true") }
 
     // Refresh the vendored grammars from a sibling checkout of vscode-novafile.
     register<Copy>("syncBundle") {

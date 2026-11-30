@@ -51,7 +51,15 @@ Settings → Plugins → ⚙ → Install Plugin from Disk.
 
 ## Language server
 
-Install `nvf-lsp` with Cargo:
+The plugin bundles the WebAssembly (WASI) build of `nvf-lsp`, attested by the
+[novafile/nova](https://github.com/novafile/nova) release workflow, and runs it inside the IDE on
+[Chicory](https://chicory.dev/), a pure-Java WebAssembly runtime that compiles the module to JVM bytecode. So the
+language features work without installing anything. The first start in an IDE session takes about two seconds
+while the module is compiled.
+
+A native server is faster on large documents (a 6,000-line document takes about 0.2–0.5 s per edit in
+WebAssembly). The plugin uses it instead whenever `nvf-lsp` is on `PATH` or in `~/.cargo/bin` (IDEs started from
+a desktop launcher often do not see the shell's `PATH`):
 
 ```sh
 cargo install novafile-lsp                  # from crates.io
@@ -59,13 +67,13 @@ cargo install novafile-lsp                  # from crates.io
 cargo install --path crates/novafile-lsp
 ```
 
-The plugin looks for `nvf-lsp` on `PATH`, then in `~/.cargo/bin`, because IDEs started from a desktop
-launcher often do not see the shell's `PATH`. Without it, highlighting keeps working and a notification
-explains how to install the server; reopen a NOVA file after installing it. The language server widget in
-the status bar shows whether the server runs and lets you restart it.
+Reopen a NOVA file after installing it. The language server widget in the status bar shows whether the server
+runs and lets you restart it.
 
 The server reads every `.novs` file in the project, so a document's `@schema infrastructure@1.0.0` line is
-validated against the matching schema automatically. Saved schema edits are picked up right away.
+validated against the matching schema automatically. Saved schema edits are picked up right away. The bundled
+server sees only the project's root directories, which it can read (and, like any WASI module given a
+directory, technically write; `nvf-lsp` only reads).
 
 ## Development
 
@@ -84,6 +92,9 @@ Builds download IntelliJ IDEA `platformVersion` (see `gradle.properties`). To us
 pass `-PlocalIde=/path/to/ide` or set `localIde` in `~/.gradle/gradle.properties`.
 
 The grammars in `bundle/syntaxes` are generated in vscode-novafile; edit them there and run `task sync`.
+`task server:wasm` downloads `server/nvf-lsp.wasm` from the pinned novafile/nova release and checks its SHA-256
+sum and build-provenance attestation (needs `gh`); the build, run, test and verify tasks do this first, and
+Gradle refuses to package the plugin without it. Tests always use the bundled server, as CI has no native one.
 TextMate loads bundles from a directory, so `bundle/` ships as loose files next to the plugin jar.
 
 **Local plugin repository:** `task publish:local` writes the zip and an `updatePlugins.xml` to
@@ -108,5 +119,7 @@ GitHub Pages to it; it also signs and publishes to the JetBrains Marketplace onc
 
 The plugin code is licensed under either the [EUPL-1.2](LICENSE-EUPL) or the [MPL-2.0](LICENSE-MPL), at your
 option. The grammar definitions in `bundle/syntaxes` are part of the format definition and licensed under
-[Apache-2.0](LICENSE-APACHE), like the [specification](https://github.com/novafile/spec). The NOVA name and
+[Apache-2.0](LICENSE-APACHE), like the [specification](https://github.com/novafile/spec). The plugin zip also
+bundles `nvf-lsp.wasm` (EUPL-1.2 OR MPL-2.0, from [novafile/nova](https://github.com/novafile/nova)),
+[Chicory](https://github.com/dylibso/chicory) (Apache-2.0) and [ASM](https://asm.ow2.io/) (BSD-3-Clause). The NOVA name and
 the star logo (`pluginIcon*.svg`) are not licensed; all rights reserved. See [LICENSE](LICENSE).

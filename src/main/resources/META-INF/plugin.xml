@@ -28,13 +28,11 @@
     <h3>Language server</h3>
     <p>
       Everything beyond highlighting comes from <code>nvf-lsp</code>, the language server of the
-      <a href="https://github.com/novafile/nova">reference implementation</a>. Install it with
+      <a href="https://github.com/novafile/nova">reference implementation</a>. It works out of the box: the plugin
+      bundles its WebAssembly build and runs it inside the IDE. A native server is faster on large files and is
+      used instead when <code>nvf-lsp</code> is on <code>PATH</code> or in <code>~/.cargo/bin</code>:
     </p>
     <pre>cargo install novafile-lsp</pre>
-    <p>
-      The plugin looks for <code>nvf-lsp</code> on <code>PATH</code>, then in <code>~/.cargo/bin</code>.
-      Without it, highlighting keeps working and a notification explains how to install the server.
-    </p>
 
     <h3>Links</h3>
     <ul>
@@ -50,6 +48,9 @@
 
   <extensions defaultExtensionNs="com.intellij">
     <textmate.bundleProvider implementation="dev.novafile.intellij.NovaBundleProvider"/>
+    <!-- Declares the extensions statically for TextMate's file type, so the Marketplace can suggest this plugin
+         for NOVA files ("Plugin supporting *.nova files found"); highlighting still comes from the bundle. -->
+    <fileType name="textmate" extensions="nova;novs;nova-patch;novapatch"/>
     <platform.lsp.integrationProvider implementation="dev.novafile.intellij.NovaLspIntegrationProvider"/>
     <notificationGroup id="NOVA" displayType="BALLOON"/>
   </extensions>

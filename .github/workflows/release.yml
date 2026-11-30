@@ -39,6 +39,10 @@ jobs:
         with:
           # No cache for release builds (cache poisoning).
           cache-disabled: true
+      - name: Fetch the WASI language server
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/fetch-server.sh
       - name: Build plugin
         run: ./gradlew buildPlugin -PpluginVersion="${GITHUB_REF_NAME#v}"
       - name: GitHub Release

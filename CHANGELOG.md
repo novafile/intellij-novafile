@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+
+- No separate install needed: the plugin bundles the WebAssembly (WASI) build of `nvf-lsp` 0.2.0 and runs it inside the IDE on [Chicory](https://chicory.dev/) when no native `nvf-lsp` is on `PATH` or in `~/.cargo/bin`. A native server is still preferred, because it is faster on large files
+- Declares `.nova`, `.novs`, `.nova-patch` and `.novapatch` statically, so once the plugin is on the JetBrains Marketplace, IDEs can suggest it when such a file is opened
+
 ## 0.2.1
 
 - Named "NOVA: Notation for Objects, Values & Agents" to set it apart from other languages called Nova, with a full description and an icon

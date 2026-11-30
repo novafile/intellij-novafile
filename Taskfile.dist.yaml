@@ -7,8 +7,19 @@ tasks:
       - task --list --sort=none
     silent: true
 
+  server:wasm:
+    desc: "Download and verify the WASI nvf-lsp release asset into server/ (TAG=v0.x.y overrides the pinned release)"
+    preconditions:
+      - sh: command -v gh
+        msg: "gh not found — see https://cli.github.com/"
+    status:
+      - test -f server/nvf-lsp.wasm
+    cmds:
+      - scripts/fetch-server.sh {{.TAG}}
+
   build:
     desc: Build the plugin zip into build/distributions
+    deps: [server:wasm]
     preconditions: &java
       - sh: command -v java
         msg: "java not found — install a JDK 25"
@@ -16,18 +27,21 @@ tasks:
       - ./gradlew buildPlugin
 
   run:
+    deps: [server:wasm]
     desc: Start a sandboxed IntelliJ IDEA with the plugin
     preconditions: *java
     cmds:
       - ./gradlew runIde
 
   test:
+    deps: [server:wasm]
     desc: Run the headless IDE tests (pass extra args after --)
     preconditions: *java
     cmds:
       - ./gradlew test {{.CLI_ARGS}}
 
   verify:
+    deps: [server:wasm]
     desc: Run the Plugin Verifier against IntelliJ IDEA and RustRover
     preconditions: *java
     cmds:
@@ -69,6 +83,7 @@ tasks:
       - task: build
 
   publish:local:
+    deps: [server:wasm]
     desc: Build <version>.<date>.<time> into the local plugin repository (~/.local/share/intellij-novafile/plugin-repo)
     preconditions: *java
     cmds:

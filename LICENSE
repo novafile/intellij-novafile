@@ -9,6 +9,13 @@ The grammar definitions (bundle/syntaxes/*.tmLanguage.json, vendored from
 vscode-novafile) are part of the NOVA format definition and are licensed
 under the Apache License, Version 2.0 (LICENSE-APACHE).
 
+The plugin distribution also bundles, under their own licenses:
+
+  * server/nvf-lsp.wasm, the WebAssembly build of nvf-lsp from
+    https://github.com/novafile/nova (EUPL-1.2 OR MPL-2.0);
+  * Chicory, https://github.com/dylibso/chicory (Apache-2.0);
+  * ASM, https://asm.ow2.io/ (BSD-3-Clause).
+
 The NOVA name and the star logo (src/main/resources/META-INF/pluginIcon*.svg)
 are not licensed; all rights reserved.
 
