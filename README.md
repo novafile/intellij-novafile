@@ -20,7 +20,8 @@ every kind of NOVA file and connects the IDE to the `nvf-lsp` language server fr
 | Completion | ✓ | ✓ | ✓ |
 | Formatting | ✓ | ✓ | ✓ |
 
-Highlighting, comment toggling and bracket matching work without the language server. Diagnostics, hover,
+Highlighting, comment toggling and bracket matching work without the language server. Schema field names,
+attributes and types get their own colours, adjustable under Settings → Editor → Color Scheme → NOVA. Diagnostics, hover,
 structure, completion and formatting come from `nvf-lsp`.
 
 Highlighting uses the TextMate grammars of [vscode-novafile](https://github.com/novafile/vscode-novafile), so

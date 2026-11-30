@@ -1,7 +1,6 @@
 package dev.novafile.intellij
 
 import com.intellij.execution.configurations.GeneralCommandLine
-import com.intellij.execution.configurations.PathEnvironmentVariableUtil
 import com.intellij.execution.process.BaseOSProcessHandler
 import com.intellij.execution.process.BaseProcessHandler
 import com.intellij.execution.process.ProcessEvent
@@ -25,7 +24,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.text.Charsets.UTF_8
 
 /** File extensions served by `nvf-lsp`, mapped to the language ids the VS Code extension uses. */
-private val LANGUAGE_IDS = mapOf(
+internal val LANGUAGE_IDS = mapOf(
     "nova" to "nova",
     "nova-patch" to "nova-patch",
     "novapatch" to "nova-patch",
@@ -124,8 +123,10 @@ internal fun resolveServer(options: NovaSettings.Options, pluginPath: Path?): Se
  */
 internal fun detectNativeServer(): File? {
     val name = if (SystemInfo.isWindows) "nvf-lsp.exe" else "nvf-lsp"
-    return PathEnvironmentVariableUtil.findInPath(name)
-        ?: File(System.getProperty("user.home"), ".cargo/bin/$name").takeIf { it.canExecute() }
+    // Relative PATH entries are skipped: they would resolve against the IDE's working directory.
+    val onPath = System.getenv("PATH").orEmpty().split(File.pathSeparator).asSequence()
+        .map(::File).filter { it.isAbsolute }.map { File(it, name) }.firstOrNull { it.isFile && it.canExecute() }
+    return onPath ?: File(System.getProperty("user.home"), ".cargo/bin/$name").takeIf { it.canExecute() }
 }
 
 /** Warns once per IDE session (or settings change), with a link to the settings; highlighting works regardless. */

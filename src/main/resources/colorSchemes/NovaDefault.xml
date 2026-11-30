@@ -1,0 +1,8 @@
+<list>
+  <!-- The type colour of VS Code's Light+ theme, so NOVA types look alike in both editors. -->
+  <option name="NOVA_SCHEMA_TYPE">
+    <value>
+      <option name="FOREGROUND" value="267f99"/>
+    </value>
+  </option>
+</list>

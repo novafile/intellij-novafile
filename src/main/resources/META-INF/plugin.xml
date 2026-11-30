@@ -52,6 +52,10 @@
     <!-- Declares the extensions statically for TextMate's file type, so the Marketplace can suggest this plugin
          for NOVA files ("Plugin supporting *.nova files found"); highlighting still comes from the bundle. -->
     <fileType name="textmate" extensions="nova;novs;nova-patch;novapatch"/>
+    <annotator language="textmate" implementationClass="dev.novafile.intellij.NovaHighlightingAnnotator"/>
+    <colorSettingsPage implementation="dev.novafile.intellij.NovaColorSettingsPage"/>
+    <additionalTextAttributes scheme="Default" file="colorSchemes/NovaDefault.xml"/>
+    <additionalTextAttributes scheme="Darcula" file="colorSchemes/NovaDarcula.xml"/>
     <platform.lsp.integrationProvider implementation="dev.novafile.intellij.NovaLspIntegrationProvider"/>
     <notificationGroup id="NOVA" displayType="BALLOON"/>
     <applicationConfigurable parentId="language" id="dev.novafile.nova" displayName="NOVA"
