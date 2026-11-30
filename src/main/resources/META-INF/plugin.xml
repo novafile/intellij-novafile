@@ -1,8 +1,9 @@
 <!-- TextMate reads plugin bundles only at startup, so a live install would leave files unhighlighted. -->
-<idea-plugin require-restart="true">
+<!-- url: the plugin homepage. The descriptor has no repository field; the Marketplace takes that in its web form. -->
+<idea-plugin require-restart="true" url="https://novafile.dev/">
   <id>dev.novafile.nova</id>
   <name>NOVA: Notation for Objects, Values &amp; Agents</name>
-  <vendor url="https://novafile.dev/">novafile</vendor>
+  <vendor url="https://github.com/novafile">novafile</vendor>
   <description><![CDATA[
     <p>
       Language support for <a href="https://novafile.dev/">NOVA</a>, the <em>Notation for Objects, Values &amp; Agents</em>:
