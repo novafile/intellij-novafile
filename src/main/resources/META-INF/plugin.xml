@@ -1,0 +1,21 @@
+<idea-plugin>
+  <id>dev.novafile.nova</id>
+  <name>NOVA</name>
+  <vendor url="https://novafile.dev/">novafile</vendor>
+  <description><![CDATA[
+    Language support for NOVA (Notation for Objects, Values &amp; Agents): documents (<code>.nova</code>),
+    schemas (<code>.novs</code>) and patches (<code>.nova-patch</code>).
+    Syntax highlighting via TextMate grammars; diagnostics, hover, completion, formatting and more via the
+    <code>nvf-lsp</code> language server (<code>cargo install novafile-lsp</code>).
+  ]]></description>
+
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.modules.lsp</depends>
+  <depends>org.jetbrains.plugins.textmate</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <textmate.bundleProvider implementation="dev.novafile.intellij.NovaBundleProvider"/>
+    <platform.lsp.integrationProvider implementation="dev.novafile.intellij.NovaLspIntegrationProvider"/>
+    <notificationGroup id="NOVA" displayType="BALLOON"/>
+  </extensions>
+</idea-plugin>

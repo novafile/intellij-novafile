@@ -1,0 +1,80 @@
+# https://taskfile.dev
+version: '3'
+
+tasks:
+  default:
+    cmds:
+      - task --list --sort=none
+    silent: true
+
+  build:
+    desc: Build the plugin zip into build/distributions
+    preconditions: &java
+      - sh: command -v java
+        msg: "java not found — install a JDK 25"
+    cmds:
+      - ./gradlew buildPlugin
+
+  run:
+    desc: Start a sandboxed IntelliJ IDEA with the plugin
+    preconditions: *java
+    cmds:
+      - ./gradlew runIde
+
+  test:
+    desc: Run the headless IDE tests (pass extra args after --)
+    preconditions: *java
+    cmds:
+      - ./gradlew test {{.CLI_ARGS}}
+
+  verify:
+    desc: Run the Plugin Verifier against IntelliJ IDEA and RustRover
+    preconditions: *java
+    cmds:
+      - ./gradlew verifyPlugin
+
+  sync:
+    desc: Refresh the vendored TextMate grammars from ../vscode-novafile
+    preconditions:
+      - sh: command -v java
+        msg: "java not found — install a JDK 25"
+      - sh: test -d ../vscode-novafile/syntaxes
+        msg: "../vscode-novafile not found — check out vscode-novafile next to this repository"
+    cmds:
+      - ./gradlew syncBundle
+
+  lint:
+    desc: Lint the GitHub workflows with actionlint and zizmor
+    preconditions:
+      - sh: command -v actionlint
+        msg: "actionlint not found — go install github.com/rhysd/actionlint/cmd/actionlint@latest (or snap install actionlint)"
+      - sh: command -v zizmor
+        msg: "zizmor not found — pipx install zizmor (or cargo install zizmor)"
+    cmds:
+      - actionlint
+      - zizmor --quiet .github
+
+  check:
+    desc: Static checks (workflow lint and Plugin Verifier)
+    cmds:
+      - task: lint
+      - task: verify
+
+  ci:
+    desc: What CI runs (workflow lint, tests, Plugin Verifier, build)
+    cmds:
+      - task: lint
+      - task: test
+      - task: verify
+      - task: build
+
+  publish:local:
+    desc: Build <version>.<date>.<time> into the local plugin repository (~/.local/share/intellij-novafile/plugin-repo)
+    preconditions: *java
+    cmds:
+      - ./gradlew publishLocalRepo
+
+  clean:
+    desc: Remove build output
+    cmds:
+      - ./gradlew clean
