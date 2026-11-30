@@ -13,7 +13,7 @@ plugins {
 group = "dev.novafile"
 // publishLocalRepo builds <version>.<yyyyMMdd>.<HHmmss>, so every local build counts as an update for the IDE.
 val publishingLocally = gradle.startParameter.taskNames.any { it.substringAfterLast(':') == "publishLocalRepo" }
-version = providers.gradleProperty("pluginVersion").getOrElse("0.2.0").let { base ->
+version = providers.gradleProperty("pluginVersion").getOrElse("0.2.1").let { base ->
     if (publishingLocally) base + "." + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd.HHmmss")) else base
 }
 

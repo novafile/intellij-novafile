@@ -55,7 +55,7 @@ jobs:
           <plugins>
             <plugin id="dev.novafile.nova" version="$version"
                     url="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/$zip">
-              <name>NOVA</name>
+              <name>NOVA: Notation for Objects, Values &amp; Agents</name>
               <idea-version since-build="262"/>
             </plugin>
           </plugins>

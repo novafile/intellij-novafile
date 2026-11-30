@@ -1,12 +1,47 @@
-<idea-plugin>
+<!-- TextMate reads plugin bundles only at startup, so a live install would leave files unhighlighted. -->
+<idea-plugin require-restart="true">
   <id>dev.novafile.nova</id>
-  <name>NOVA</name>
+  <name>NOVA: Notation for Objects, Values &amp; Agents</name>
   <vendor url="https://novafile.dev/">novafile</vendor>
   <description><![CDATA[
-    Language support for NOVA (Notation for Objects, Values &amp; Agents): documents (<code>.nova</code>),
-    schemas (<code>.novs</code>) and patches (<code>.nova-patch</code>).
-    Syntax highlighting via TextMate grammars; diagnostics, hover, completion, formatting and more via the
-    <code>nvf-lsp</code> language server (<code>cargo install novafile-lsp</code>).
+    <p>
+      Language support for <a href="https://novafile.dev/">NOVA</a>, the <em>Notation for Objects, Values &amp; Agents</em>:
+      a typed, indentation-exact serialization format with schemas, conditional patches and total templates.
+      Not to be confused with other languages called Nova.
+    </p>
+
+    <h3>Features</h3>
+    <ul>
+      <li><b>Syntax highlighting</b> for documents and templates (<code>.nova</code>), schemas (<code>.novs</code>)
+        and patches (<code>.nova-patch</code>, <code>.novapatch</code>), from the same TextMate grammars as the
+        VS Code extension: directives, block records and lists, tables, scalars classified exactly like the parser,
+        strings, block strings, flow values, typed literals, variants, template control lines and interpolation,
+        patch operations and schema declarations.</li>
+      <li><b>Comment toggling and bracket matching</b>, without the language server.</li>
+      <li><b>Diagnostics</b>: syntax errors in every kind of file, and schema validation of documents whose
+        <code>@schema name@version</code> matches a <code>.novs</code> file in the project.</li>
+      <li><b>Hover</b> with path, kind, value and declared schema type.</li>
+      <li><b>Completion</b> of missing record fields, enum variants and booleans from the schema.</li>
+      <li><b>Structure</b> (document symbols) and <b>formatting</b> that keeps comments, blank lines and spellings.</li>
+    </ul>
+
+    <h3>Language server</h3>
+    <p>
+      Everything beyond highlighting comes from <code>nvf-lsp</code>, the language server of the
+      <a href="https://github.com/novafile/nova">reference implementation</a>. Install it with
+    </p>
+    <pre>cargo install novafile-lsp</pre>
+    <p>
+      The plugin looks for <code>nvf-lsp</code> on <code>PATH</code>, then in <code>~/.cargo/bin</code>.
+      Without it, highlighting keeps working and a notification explains how to install the server.
+    </p>
+
+    <h3>Links</h3>
+    <ul>
+      <li><a href="https://novafile.dev/">novafile.dev</a></li>
+      <li><a href="https://github.com/novafile/spec/blob/main/SPEC.md">Specification</a></li>
+      <li><a href="https://github.com/novafile/intellij-novafile">Source and issues</a></li>
+    </ul>
   ]]></description>
 
   <depends>com.intellij.modules.platform</depends>
