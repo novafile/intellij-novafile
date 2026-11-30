@@ -2,7 +2,7 @@
 name: Release
 
 # A version tag (v0.1.0) makes a GitHub Release with the plugin zip, points the plugin repository on GitHub Pages to it,
-# and publishes to the Marketplace once its signing and publishing secrets are set.
+# and, after approval in the marketplace environment, publishes to the Marketplace once that environment has its secrets.
 on:
   push:
     tags:
@@ -71,6 +71,35 @@ jobs:
           path: site
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  marketplace:
+    name: Marketplace
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    # Waits for a maintainer's approval; holds the signing key and the publish token.
+    environment:
+      name: marketplace
+      url: https://plugins.jetbrains.com/plugin/36620-nova-notation-for-objects-values--agents
+    steps:
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          # No cache for release builds (cache poisoning).
+          cache-disabled: true
+      - name: Fetch the WASI language server
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/fetch-server.sh
       - name: Sign and publish to the Marketplace
         env:
           CERTIFICATE_CHAIN: ${{ secrets.CERTIFICATE_CHAIN }}
