@@ -3,6 +3,7 @@
 ## 0.3.0
 
 - No separate install needed: the plugin bundles the WebAssembly (WASI) build of `nvf-lsp` 0.2.0 and runs it inside the IDE on [Chicory](https://chicory.dev/) when no native `nvf-lsp` is on `PATH` or in `~/.cargo/bin`. A native server is still preferred, because it is faster on large files
+- Settings → Languages & Frameworks → NOVA chooses the language server: automatic (native when found, else bundled), always bundled, or a native `nvf-lsp` at a path you pick. Applying restarts running servers; problems link to the page
 - Declares `.nova`, `.novs`, `.nova-patch` and `.novapatch` statically, so once the plugin is on the JetBrains Marketplace, IDEs can suggest it when such a file is opened
 
 ## 0.2.1

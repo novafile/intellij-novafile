@@ -53,5 +53,7 @@
     <fileType name="textmate" extensions="nova;novs;nova-patch;novapatch"/>
     <platform.lsp.integrationProvider implementation="dev.novafile.intellij.NovaLspIntegrationProvider"/>
     <notificationGroup id="NOVA" displayType="BALLOON"/>
+    <applicationConfigurable parentId="language" id="dev.novafile.nova" displayName="NOVA"
+                             instance="dev.novafile.intellij.NovaConfigurable"/>
   </extensions>
 </idea-plugin>

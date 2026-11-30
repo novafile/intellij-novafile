@@ -67,7 +67,16 @@ cargo install novafile-lsp                  # from crates.io
 cargo install --path crates/novafile-lsp
 ```
 
-Reopen a NOVA file after installing it. The language server widget in the status bar shows whether the server
+Reopen a NOVA file after installing it, or pick the server under Settings → Languages & Frameworks → NOVA:
+
+| Choice | Runs |
+| --- | --- |
+| Automatic (default) | A native `nvf-lsp` from `PATH` or `~/.cargo/bin`, otherwise the bundled one |
+| Bundled | Always the bundled WebAssembly server |
+| Native | `nvf-lsp` at the given path (absolute or `~/…`), or from `PATH`/`~/.cargo/bin` when empty; never falls back to the bundled server |
+
+The setting is stored per IDE installation (`novafile.xml`, not synced), so a project can never choose which
+program runs. Applying it restarts running servers. The language server widget in the status bar shows whether the server
 runs and lets you restart it.
 
 The server reads every `.novs` file in the project, so a document's `@schema infrastructure@1.0.0` line is

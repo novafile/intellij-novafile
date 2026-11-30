@@ -8,6 +8,8 @@ import org.jetbrains.plugins.textmate.TextMateService
 class NovaFileTypeTest : BasePlatformTestCase() {
     override fun setUp() {
         super.setUp()
+        // The bundled server, as on CI, which has no native one.
+        NovaSettings.getInstance().state.server = NovaSettings.ServerChoice.BUNDLED
         // Bundles load asynchronously at startup.
         TextMateService.getInstance().ensureInitialized()
     }

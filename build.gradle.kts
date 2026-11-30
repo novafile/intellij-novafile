@@ -94,8 +94,6 @@ tasks {
         doFirst { check(wasm.asFile.isFile) { "server/nvf-lsp.wasm is missing; run: task server:wasm" } }
     }
 
-    // Tests use the bundled server even where a native one is installed, as on CI.
-    test { systemProperty("novafile.lsp.wasm", "true") }
 
     // Refresh the vendored grammars from a sibling checkout of vscode-novafile.
     register<Copy>("syncBundle") {
