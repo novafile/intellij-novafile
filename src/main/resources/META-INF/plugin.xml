@@ -61,4 +61,17 @@
     <applicationConfigurable parentId="language" id="dev.novafile.nova" displayName="NOVA"
                              instance="dev.novafile.intellij.NovaConfigurable"/>
   </extensions>
+
+  <actions>
+    <group id="dev.novafile.nova.Sealing" text="NOVA Secrets" popup="true">
+      <action id="dev.novafile.nova.SealSecrets" class="dev.novafile.intellij.SealSecretsAction" text="Seal Secrets"
+              description="Encrypt every @secret value of this NOVA document that is in clear"/>
+      <action id="dev.novafile.nova.SetSecret" class="dev.novafile.intellij.SetSecretAction" text="Set Secret…"
+              description="Type a classified value and seal it into the file, without it appearing in clear"/>
+      <action id="dev.novafile.nova.RevealSealed" class="dev.novafile.intellij.RevealSealedAction" text="Reveal Sealed Value"
+              description="Show the clear value of the sealed value at the caret, once"/>
+      <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+    </group>
+  </actions>
 </idea-plugin>

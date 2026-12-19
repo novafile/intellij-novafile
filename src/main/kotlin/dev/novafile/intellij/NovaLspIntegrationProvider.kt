@@ -65,6 +65,9 @@ private class NovaLspClientDescriptor(project: Project, private val server: Serv
 
     override fun getLanguageId(file: VirtualFile) = LANGUAGE_IDS[file.extension] ?: super.getLanguageId(file)
 
+    // The sealing requests (nova/seal, …) that the NOVA actions send.
+    override val lsp4jServerClass: Class<out org.eclipse.lsp4j.services.LanguageServer> = NovaLanguageServer::class.java
+
     override fun createCommandLine() = GeneralCommandLine((server as Server.Native).binary.path)
 
     override fun startServerProcess(): BaseProcessHandler<*> = when (server) {
