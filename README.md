@@ -30,6 +30,23 @@ both editors color NOVA the same way. They cover the whole text syntax
 plain scalars classified exactly like the parser, strings and block strings, flow values, typed literals and
 variants, templates (§9), patches (§7.4) and schemas (§6.1).
 
+### Sealed secrets
+
+`.nova` documents can hold secrets encrypted in place (NOVA proposal 0012). Tools → NOVA Secrets (also in the editor's
+context menu) has:
+
+- **Seal Secrets**: encrypts every `@secret` value that is in clear. Their clear values stay in version control history:
+  rotate them.
+- **Set Secret…**: pick a classified value, type the new one into a password field, and it is sealed straight into the
+  file without appearing in clear.
+- **Reveal Sealed Value**: shows the clear value at the caret once, in a dialog.
+
+The language server does the cryptography; the plugin passes your age identity, found as `nvf` finds it:
+`NOVA_IDENTITY` (a key or a file), else `~/.config/nova/identities` (create one with `nvf keygen`). Writes also wrap the
+data key for the keys in `NOVA_RECIPIENTS` or `~/.config/nova/recipients`. The plugin remembers each document's data key
+id and asks before sealing under a different one: someone who can write the file could swap in a key they hold.
+Editing all clear values at once (`nvf edit`, or the VS Code extension's clear tab) is not in the plugin yet.
+
 ### Files
 
 | Kind | Files |

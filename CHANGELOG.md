@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Sealing commands under Tools → NOVA Secrets and in the editor's context menu: Seal Secrets, Set Secret… (typed into a password field and sealed straight into the file) and Reveal Sealed Value (at the caret, once). The plugin passes your age identity from `NOVA_IDENTITY` or `~/.config/nova/identities` to the language server, and asks before sealing under a data key other than the one you last used
+
 ## 0.3.2
 
 - Sealed values (NOVA proposal 0012) and `@file`/`@env` references (proposal 0013): `@sealed("…")`, `@file("…")` and `@env("…")` values and `@seal` header lines are highlighted, from the updated TextMate grammars of the VS Code extension
