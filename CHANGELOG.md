@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2
+
+- Sealed values (NOVA proposal 0012) and `@file`/`@env` references (proposal 0013): `@sealed("…")`, `@file("…")` and `@env("…")` values and `@seal` header lines are highlighted, from the updated TextMate grammars of the VS Code extension
+- The bundled `nvf-lsp` is updated from 0.2.0 to 0.8.4, which validates sealed documents and references, and brings schema catalogs and imports, the standard library, classified values, record rules and template language 0.2. See the nova release notes for 0.3.0 to 0.8.4
+
 ## 0.3.1
 
 - Livelier schema colours: field names, the optional-field `?`, attributes such as `@id(…)` and `@range(…)`, and types (`Robot`, `string`, `u8`, …) now have their own colours, adjustable under Settings → Editor → Color Scheme → NOVA
